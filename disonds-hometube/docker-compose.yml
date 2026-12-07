@@ -7,7 +7,7 @@ services:
       APP_PORT: 8501
 
   web:
-    image: ghcr.io/egalitarianmonkey/hometube:v2.13.2@sha256:1563c9d0201eb37e304ccc94e57e27f60638d310ea073edb0c6768fcd691dc0d
+    image: ghcr.io/egalitarianmonkey/hometube:v2.14.0@sha256:92788d6e26528352148703a00818624cbf52023f694717c5eb4795d0b95e2268
     restart: on-failure
     environment:
       TZ: ${TZ:-UTC}

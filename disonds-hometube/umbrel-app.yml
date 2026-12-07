@@ -2,7 +2,7 @@ manifestVersion: 1
 id: disonds-hometube
 category: media
 name: HomeTube
-version: "2.13.2"
+version: "2.14.0"
 tagline: Ad-free video & playlist downloader for your media server
 description: >-
   HomeTube is a friendly web UI for downloading single videos and playlists
@@ -35,12 +35,12 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  *There is no 2.13.1 release: that tag's release build failed, so 2.13.2
-  carries everything since 2.13.0.* ## Security **Pillow 13.0.0 — 41 advisories
-  closed, 5 of them critical.** Pillow is not a HomeTube dependency; it comes
-  with Streamlit, which capped it below 13 until 1.66.1. HomeTube now runs
-  Streamlit 1.66.1, and the image ships Pillow 13.0.0 on both amd64 and arm64
-  (#175). HomeTube never...
+  ## Security **Update now: the "Custom yt-dlp arguments" field could run
+  commands on your server.** The field handed whatever it received to yt-dlp's
+  command line, and yt-dlp has options that run programs (`--exec`,
+  `--downloader`), load code or configuration (`--plugin-dirs`,
+  `--config-location`) and write anywhere (`-o`, `--paths`). HomeTube has no
+  login of its own, so anyone who could open th...
 
 permissions:
   - STORAGE_DOWNLOADS

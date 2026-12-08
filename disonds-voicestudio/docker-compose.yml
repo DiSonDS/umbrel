@@ -8,7 +8,7 @@ services:
 
   web:
     # linux/amd64 only. Upstream's arm64 tag is a separate NVIDIA CUDA image.
-    image: ghcr.io/debpalash/voicestudio:0.5.8@sha256:9cfc492a350ea34ad65ac991cf3b9e0030e3318d684c26435a6a44b074871f0d
+    image: ghcr.io/debpalash/voicestudio:0.5.9@sha256:83210c8f5c072ae66199943e1d61263d5e600a5516663e8ac1cacd813c654950
     restart: on-failure
     environment:
       TZ: ${TZ:-UTC}

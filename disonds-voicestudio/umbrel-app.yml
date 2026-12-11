@@ -2,7 +2,7 @@ manifestVersion: 1
 id: disonds-voicestudio
 category: ai
 name: VoiceStudio
-version: "0.5.9"
+version: "0.6.0"
 tagline: Local voice cloning, dubbing, dictation, and transcription
 description: >-
   VoiceStudio is a local voice studio: clone a voice, design one, dub video,
@@ -38,10 +38,10 @@ defaultUsername: ""
 deterministicPassword: true
 releaseNotes: >-
   ### Download | Platform | Download | Signing | |---|---|---| | Windows x64 |
-  [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9/VoiceStudio-0.5.9-win-x64.exe)
+  [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.6.0/VoiceStudio-0.6.0-win-x64.exe)
   | ⚠️ Unsigned: SmartScreen shows "Windows protected your PC"; choose More info
   → Run anyway | | Windows ARM64 (experimental) |
-  [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9/VoiceS...
+  [Installer](https://github.com/debpalash/VoiceStudio/releases/download/v0.6.0/VoiceS...
 
 backupIgnore:
   - data/huggingface/*

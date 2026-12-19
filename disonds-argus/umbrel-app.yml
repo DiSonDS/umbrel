@@ -2,11 +2,12 @@ manifestVersion: 1
 id: disonds-argus
 category: developer
 name: Argus
-version: "0.43.5"
+version: "0.43.5-1"
 tagline: Track software releases and get notified about updates
 description: >-
   Argus checks GitHub releases and other web sources for new software versions.
-  It starts with a single service that tracks Argus itself on GitHub.
+  It starts with a single service that tracks Argus itself on GitHub. By default,
+  Argus checks for updates every 24 hours.
 
 
   Turn on edit mode to add your own services, set check intervals, and configure
@@ -34,8 +35,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Initial release for the DiSonDS App Store. Argus tracks its own GitHub releases
-  out of the box.
+  The default check interval is now 24 hours. Services with a custom interval
+  keep their existing schedule.
 permissions: []
 icon: https://raw.githubusercontent.com/DiSonDS/umbrel-gallery/main/disonds-argus/icon.svg
 submitter: DiSonDS

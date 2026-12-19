@@ -228,6 +228,20 @@ def strip_leading_v(tag: str) -> str:
     return tag[1:] if re.match(r"^v\d", tag) else tag
 
 
+def is_older_tag(candidate: str, current: str) -> bool:
+    # Compare numeric versions within the same tag family, ignoring build labels.
+    pattern = r"(MatriX\.)?(\d+(?:\.\d+)*)(?:[-.+_].*)?"
+    new = re.fullmatch(pattern, strip_leading_v(candidate))
+    old = re.fullmatch(pattern, strip_leading_v(current))
+    if not new or not old or new[1] != old[1]:
+        return False
+
+    def parts(match: re.Match[str]) -> tuple[int, ...]:
+        return tuple(map(int, match[2].split(".")))
+
+    return parts(new) < parts(old)
+
+
 def split_packaging_version(version: str) -> tuple[str, int | None]:
     match = re.fullmatch(r"^(?P<base>.+)-(?P<suffix>\d+)$", version)
     if not match:
@@ -584,24 +598,18 @@ def plan_app_update(
         except Exception as exc:  # noqa: BLE001 - continue with digest-only path
             print(f"Warning: {app_id}: GitHub releases unavailable: {exc}")
             releases = []
-        if releases:
-            latest = releases[0]
-            candidate_tag = map_release_to_image_tag(latest["tag_name"], primary.image.tag)
-            # Prefer the newest release whose mapped image tag can be inspected.
-            chosen = None
-            for item in releases:
-                mapped = map_release_to_image_tag(item["tag_name"], primary.image.tag)
-                try:
-                    inspect_image(f"{primary.image.name}:{mapped}")
-                except Exception:  # noqa: BLE001
-                    continue
-                chosen = item
-                candidate_tag = mapped
-                break
-            if chosen is not None:
-                release = chosen
-                release_url = chosen.get("html_url")
-                target_primary_tag = candidate_tag
+        for item in releases:
+            mapped = map_release_to_image_tag(item["tag_name"], primary.image.tag)
+            if is_older_tag(mapped, primary.image.tag):
+                continue
+            try:
+                inspect_image(f"{primary.image.name}:{mapped}")
+            except Exception:  # noqa: BLE001
+                continue
+            release = item
+            release_url = item.get("html_url")
+            target_primary_tag = mapped
+            break
 
     changes: list[ImageChange] = []
     skip_reason = None

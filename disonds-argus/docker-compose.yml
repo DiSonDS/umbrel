@@ -1,0 +1,17 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: disonds-argus_web_1
+      APP_PORT: 8080
+
+  web:
+    image: releaseargus/argus:0.43.5@sha256:f567c867ac6fd4e6b20aeb841596bbe969fc6084e7f2da949aab2dac02351a17
+    restart: on-failure
+    environment:
+      ARGUS_UID: "1000"
+      ARGUS_GID: "1000"
+    volumes:
+      - ${APP_DATA_DIR}/data/config.yml:/app/config.yml
+      - ${APP_DATA_DIR}/data/db:/app/data

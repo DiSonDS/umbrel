@@ -1,0 +1,9 @@
+service:
+  release-argus/Argus:
+    latest_version:
+      type: github
+      url: release-argus/Argus
+    dashboard:
+      icon: /favicon.svg
+      icon_link_to: https://release-argus.io
+      web_url: https://github.com/release-argus/Argus/releases

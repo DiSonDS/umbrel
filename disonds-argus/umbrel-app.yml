@@ -1,0 +1,42 @@
+manifestVersion: 1
+id: disonds-argus
+category: developer
+name: Argus
+version: "0.43.5"
+tagline: Track software releases and get notified about updates
+description: >-
+  Argus checks GitHub releases and other web sources for new software versions.
+  It starts with a single service that tracks Argus itself on GitHub.
+
+
+  Turn on edit mode to add your own services, set check intervals, and configure
+  notifications. You can also compare the latest release with a deployed version
+  and trigger webhooks when you approve an update.
+
+
+  Monitoring a release does not install it on Umbrel. Your settings and release
+  history are stored locally.
+
+
+  Note: Community App Store apps are not vetted by the Umbrel team. Only install
+  from stores you trust.
+developer: The Argus Authors
+website: https://release-argus.io
+dependencies: []
+repo: https://github.com/release-argus/Argus
+support: https://github.com/release-argus/Argus/issues
+port: 18098
+gallery:
+  - https://raw.githubusercontent.com/DiSonDS/umbrel-gallery/main/disonds-argus/1.png
+  - https://raw.githubusercontent.com/DiSonDS/umbrel-gallery/main/disonds-argus/2.png
+  - https://raw.githubusercontent.com/DiSonDS/umbrel-gallery/main/disonds-argus/3.png
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  Initial release for the DiSonDS App Store. Argus tracks its own GitHub releases
+  out of the box.
+permissions: []
+icon: https://raw.githubusercontent.com/DiSonDS/umbrel-gallery/main/disonds-argus/icon.svg
+submitter: DiSonDS
+submission: https://github.com/DiSonDS/umbrel

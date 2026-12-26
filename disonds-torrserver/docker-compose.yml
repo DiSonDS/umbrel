@@ -9,7 +9,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/yourok/torrserver:MatriX.152@sha256:3931b898b70cd30364efaebf1432fe4691237f33279653c534ee68dc1a412d4a
+    image: ghcr.io/yourok/torrserver:MatriX.153@sha256:75e1427188bafa0e184ba96e7c7fabb0042cf2827d0d8c7aeb53e88ba10aece7
     restart: on-failure
     environment:
       TS_PORT: "8090"

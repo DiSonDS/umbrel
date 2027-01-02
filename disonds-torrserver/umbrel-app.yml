@@ -2,7 +2,7 @@ manifestVersion: 1
 id: disonds-torrserver
 category: media
 name: TorrServer
-version: "MatriX.152"
+version: "MatriX.153"
 tagline: Stream torrents over HTTP to any player on your network
 description: >-
   TorrServer turns torrent magnet links and .torrent files into HTTP streams
@@ -33,12 +33,12 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  ## What's Changed * perf(torr): не перезаписывать «просмотрено» на каждом
-  range-запросе by @LLlnak in https://github.com/YouROK/TorrServer/pull/988 *
-  fix(settings): не терять settings.json после ошибки чтения, писать его
-  атомарно by @LLlnak in https://github.com/YouROK/TorrServer/pull/989 *
-  fix(server): чистить в каталоге кэша только папки с hex-хэшем by @LLlnak in
-  https://github.com/YouROK/Tor...
+  ## What's Changed * Исправление бага с закрытием кэша торрента от watchTDir by
+  @alexve1d-hash in https://github.com/YouROK/TorrServer/pull/1010 *
+  chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web by @dependabot[bot]
+  in https://github.com/YouROK/TorrServer/pull/1009 * waf: also match
+  X-Lampa-Origin in the referer blocklist by @pavelpikta in
+  https://github.com/YouROK/TorrServer/pull/1018...
 
 permissions:
   - STORAGE_DOWNLOADS

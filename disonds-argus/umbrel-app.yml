@@ -2,7 +2,7 @@ manifestVersion: 1
 id: disonds-argus
 category: developer
 name: Argus
-version: "0.43.5-1"
+version: "0.43.7"
 tagline: Track software releases and get notified about updates
 description: >-
   Argus checks GitHub releases and other web sources for new software versions.
@@ -35,8 +35,12 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  The default check interval is now 24 hours. Services with a custom interval
-  keep their existing schedule.
+  ## [0.43.7](https://github.com/release-argus/Argus/compare/0.43.6...0.43.7)
+  (2026-12-22) ### Bug Fixes * **service:** preserve approved version on
+  lv-lookup edits ([#1217](https://github.com/release-argus/Argus/issues/1217))
+  ([15078de](https://github.com/release-argus/Argus/commit/15078dedc2a76f650d978b1338a5e0718e23c7ba))
+  * **util:** don't split UTF-8 characters when truncating ([#1220](https:...
+
 permissions: []
 icon: https://raw.githubusercontent.com/DiSonDS/umbrel-gallery/main/disonds-argus/icon.svg
 submitter: DiSonDS

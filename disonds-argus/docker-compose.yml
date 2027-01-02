@@ -7,7 +7,7 @@ services:
       APP_PORT: 8080
 
   web:
-    image: releaseargus/argus:0.43.5@sha256:f567c867ac6fd4e6b20aeb841596bbe969fc6084e7f2da949aab2dac02351a17
+    image: releaseargus/argus:0.43.7@sha256:d0a0f2168e44b06eb551677b00dbc5a124c86aa94d2636d40e8f8b763e9719e8
     restart: on-failure
     environment:
       ARGUS_UID: "1000"
